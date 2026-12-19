@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://urv625jjinpp"]
+
+[ext_resource type="PackedScene" uid="uid://eyvg0ieduywp" path="res://character.tscn" id="1_a202f"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4xowi"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a202f"]
+noise = SubResource("FastNoiseLite_4xowi")
+in_3d_space = true
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_noarx"]
+panorama = SubResource("NoiseTexture2D_a202f")
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("PanoramaSkyMaterial_noarx")
+
+[sub_resource type="Environment" id="Environment_4xowi"]
+background_mode = 2
+background_energy_multiplier = 1.1
+sky = SubResource("Sky_noarx")
+sky_custom_fov = 69.1
+sky_rotation = Vector3(4.3755403, 0, 0)
+ambient_light_source = 3
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a202f"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wlxy5"]
+noise = SubResource("FastNoiseLite_a202f")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
+albedo_color = Color(1, 0.7821145, 0.044045568, 1)
+albedo_texture = SubResource("NoiseTexture2D_wlxy5")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_p5ell"]
+material = SubResource("StandardMaterial3D_noarx")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
+size = Vector3(2, 0.001, 2)
+
+[node name="Node3D" type="Node3D" unique_id=761515640]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=254637227]
+transform = Transform3D(0.8439817, -0.52269405, 0.12035709, 0, 0.22439107, 0.97449917, -0.536372, -0.82245946, 0.18938196, 0, 5.6361485, 11.649552)
+shadow_enabled = true
+sky_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=877114373]
+environment = SubResource("Environment_4xowi")
+
+[node name="CharacterBody3D" parent="." unique_id=182880918 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.640405, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1814503553]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1369314906]
+transform = Transform3D(23.100391, 0, 0, 0, 23.100391, 0, 0, 0, 23.100391, 0, 0, 0)
+mesh = SubResource("PlaneMesh_p5ell")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=973158853]
+transform = Transform3D(23.100391, 0, 0, 0, 23.100391, 0, 0, 0, 23.100391, 0, 0, 0)
+shape = SubResource("BoxShape3D_a202f")

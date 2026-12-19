@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://eyvg0ieduywp"]
+
+[ext_resource type="Script" uid="uid://d20ah8yfqqe02" path="res://Character.cs" id="1_glpr6"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_p5ell"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu45j"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=182880918]
+script = ExtResource("1_glpr6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=694874879]
+mesh = SubResource("CapsuleMesh_p5ell")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2033201638]
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_vu45j")
+
+[node name="CamPivot" type="Node3D" parent="." unique_id=1750142639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37598145, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CamPivot" unique_id=801740836]
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CamPivot/SpringArm3D" unique_id=1937468702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
