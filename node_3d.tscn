@@ -37,6 +37,8 @@ material = SubResource("StandardMaterial3D_noarx")
 [sub_resource type="BoxShape3D" id="BoxShape3D_a202f"]
 size = Vector3(2, 0.001, 2)
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qukge"]
+
 [node name="Node3D" type="Node3D" unique_id=761515640]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=254637227]
@@ -59,3 +61,7 @@ mesh = SubResource("PlaneMesh_p5ell")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=973158853]
 transform = Transform3D(23.100391, 0, 0, 0, 23.100391, 0, 0, 0, 23.100391, 0, 0, 0)
 shape = SubResource("BoxShape3D_a202f")
+
+[node name="SoftBody3D" type="SoftBody3D" parent="." unique_id=867047255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.029, 2.372, -3.186)
+mesh = SubResource("CapsuleMesh_qukge")

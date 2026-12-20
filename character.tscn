@@ -6,8 +6,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vu45j"]
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=182880918]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=182880918 node_paths=PackedStringArray("CamPivot")]
 script = ExtResource("1_glpr6")
+CamPivot = NodePath("CamPivot")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=694874879]
 mesh = SubResource("CapsuleMesh_p5ell")

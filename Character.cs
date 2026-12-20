@@ -5,13 +5,25 @@ public partial class Character : CharacterBody3D
 {
 	public const float Speed = 5.0f;
 	public const float JumpVelocity = 4.5f;
-	[Export]
-	float sensitivity = 0.5f;
+
+	[Export] float Sensitivity = 0.5f;
+	[Export] Node3D CamPivot;
 
 	public override void _Ready()
 	{
-		
+		Input.MouseMode = Input.MouseModeEnum.Captured;
 	}
+
+	public override void _Input(InputEvent @event)
+    {
+        if (@event is InputEventMouseMotion mouseMoveEvent) 
+		{
+			RotateY(Mathf.DegToRad(-mouseMoveEvent.Relative.X*Sensitivity));
+			CamPivot.RotateX(Mathf.DegToRad(-mouseMoveEvent.Relative.Y*Sensitivity));
+			CamPivot.Rotation = new Vector3(Mathf.Clamp(CamPivot.Rotation.X, Mathf.DegToRad(-90), Mathf.DegToRad(45)), CamPivot.Rotation.Y, CamPivot.Rotation.Z);
+		}
+    }
+
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector3 velocity = Velocity;
